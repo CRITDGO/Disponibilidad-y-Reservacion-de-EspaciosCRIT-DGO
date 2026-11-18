@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disponibilidad y Reservación de Espacios</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor-logo">
+            <img src="images/logo.jpeg" alt="Logo institucional" class="logo">
+        </div>
+
+        <div class="informacion-encabezado">
+            <h1>Disponibilidad y Reservación de Espacios</h1>
+            <p>Consulta y organización de los espacios</p>
+        </div>
+    </header>
+
+    <main class="contenedor-principal">
+
+        <section class="navegacion-semana">
+
+            <button id="btnHoy" class="boton-secundario" type="button">
+                Hoy
+            </button>
+
+            <div class="controles-mes">
+                <button id="btnSemanaAnterior"
+                        class="boton-secundario boton-flecha"
+                        type="button"
+                        aria-label="Mes anterior">
+                    ←
+                </button>
+
+                <div class="informacion-semana">
+                    <h2 id="textoSemana">Mes actual</h2>
+                    <p id="textoFecha">Días del mes</p>
+                </div>
+
+                <button id="btnSemanaSiguiente"
+                        class="boton-secundario boton-flecha"
+                        type="button"
+                        aria-label="Mes siguiente">
+                    →
+                </button>
+            </div>
+
+            <div class="acciones-principales">
+                <button id="btnAdministrar"
+                        class="boton-secundario"
+                        type="button">
+                    Administrar
+                </button>
+
+                <button id="nueva-reserva"
+                        class="boton-principal"
+                        type="button">
+                    + Nueva reservación
+                </button>
+            </div>
+
+        </section>
+
+        <section class="resumen">
+
+            <div class="tarjeta-resumen">
+                <span class="icono-resumen">🏫</span>
+                <div>
+                    <p>Total de espacios</p>
+                    <strong id="totalEspacios">0</strong>
+                </div>
+            </div>
+
+            <div class="tarjeta-resumen disponible">
+                <span class="icono-resumen">✓</span>
+                <div>
+                    <p>Disponibles</p>
+                    <strong id="espaciosDisponibles">0</strong>
+                </div>
+            </div>
+
+            <div class="tarjeta-resumen ocupado">
+                <span class="icono-resumen">🔒</span>
+                <div>
+                    <p>Con reservación</p>
+                    <strong id="espaciosReservados">0</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="leyenda">
+            <div>
+                <span class="indicador disponible-indicador"></span>
+                Disponible
+            </div>
+
+            <div>
+                <span class="indicador ocupado-indicador"></span>
+                Con reservación
+            </div>
+        </section>
+
+        <section class="contenedor-calendario">
+            <div id="calendario" class="calendario"></div>
+        </section>
+
+    </main>
+
+
+    <!-- VENTANA DE ACCESO -->
+
+    <div id="modal-seguridad" class="modal">
+        <div class="modal-contenido acceso">
+
+            <div class="icono-candado">🔒</div>
+
+            <h2>Acceso</h2>
+
+            <p>
+                Ingresa la contraseña para acceder a las reservaciones.
+            </p>
+
+            <form id="formulario-acceso">
+
+            
+
+                <input
+                    type="password"
+                    id="contrasena"
+                    placeholder="Contraseña"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    id="acceder"
+                    class="boton-principal boton-acceso">
+                    Entrar
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+
+    <!-- VENTANA DE ADMINISTRACIÓN -->
+
+    <div id="modal-administracion" class="modal">
+
+        <div class="modal-contenido modal-administracion">
+
+            <div class="encabezado-modal">
+                <div>
+                    <h2>Administrar espacios y recursos</h2>
+                    <p>Organiza los elementos disponibles para las reservaciones.</p>
+                </div>
+
+                <button
+                    id="cerrar-administracion"
+                    class="boton-cerrar"
+                    type="button"
+                    aria-label="Cerrar">
+                    ×
+                </button>
+            </div>
+
+            <div class="administracion-contenido">
+
+                <!-- ADMINISTRAR ESPACIOS -->
+
+                <section class="seccion-administracion">
+
+                    <div class="titulo-seccion-admin">
+                        <h3>🏫 Espacios</h3>
+
+                        <button
+                            id="agregar-espacio"
+                            class="boton-principal"
+                            type="button">
+                            + Agregar espacio
+                        </button>
+                    </div>
+
+                    <div id="lista-espacios" class="lista-administracion">
+                        <!-- Los espacios se cargarán desde Supabase -->
+                    </div>
+
+                </section>
+
+
+                <!-- ADMINISTRAR RECURSOS -->
+
+                <section class="seccion-administracion">
+
+                    <div class="titulo-seccion-admin">
+                        <h3>📦 Recursos</h3>
+
+                        <button
+                            id="agregar-recurso"
+                            class="boton-principal"
+                            type="button">
+                            + Agregar recurso
+                        </button>
+                    </div>
+
+                    <div id="lista-recursos" class="lista-administracion">
+                        <!-- Los recursos se cargarán desde Supabase -->
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- VENTANA PARA AGREGAR O EDITAR ELEMENTOS -->
+
+    <div id="modal-elemento" class="modal">
+
+        <div class="modal-contenido modal-elemento">
+
+            <div class="encabezado-modal">
+                <h2 id="titulo-elemento">Agregar elemento</h2>
+
+                <button
+                    id="cerrar-elemento"
+                    class="boton-cerrar"
+                    type="button"
+                    aria-label="Cerrar">
+                    ×
+                </button>
+            </div>
+
+            <form id="formulario-elemento">
+
+                <label for="nombre-elemento">Nombre</label>
+
+                <input
+                    type="text"
+                    id="nombre-elemento"
+                    placeholder="Escribe el nombre"
+                    maxlength="80"
+                    required
+                >
+
+                <div class="botones-modal">
+
+                    <div class="botones-derecha">
+                        <button
+                            type="button"
+                            id="cancelar-elemento"
+                            class="boton-secundario">
+                            Cancelar
+                        </button>
+
+                        <button
+                            type="submit"
+                            id="guardar-elemento"
+                            class="boton-principal">
+                            Guardar
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+
+    <!-- VENTANA DE NUEVA RESERVACIÓN -->
+
+    <div id="modal-reserva" class="modal">
+
+        <div class="modal-contenido">
+
+            <div class="encabezado-modal">
+                <h2 id="titulo-modal">Nueva reservación</h2>
+
+                <button
+                    id="cerrar-modal"
+                    class="boton-cerrar"
+                    type="button"
+                    aria-label="Cerrar">
+                    ×
+                </button>
+            </div>
+
+           <form id="formulario-reserva" autocomplete="off">
+
+                <label for="espacio">Espacio</label>
+
+<div class="contenedor-select">
+    <select id="espacio" required>
+    </select>
+</div>
+   
+                <label for="fecha">Fecha</label>
+                <input type="date" id="fecha" required>
+
+                <div class="fila-horarios">
+
+                    <div>
+                        <label for="hora-inicio">Hora de inicio</label>
+                        <input type="time" id="hora-inicio" required>
+                    </div>
+
+                    <div>
+                        <label for="hora-fin">Hora de fin</label>
+                        <input type="time" id="hora-fin" required>
+                    </div>
+
+                </div>
+
+                <label for="responsable">Responsable</label>
+                <input
+                    type="text"
+                    id="responsable"
+                    placeholder="Nombre del responsable"
+                    autocomplete="off"
+                    required
+                >
+
+                <label for="area">Área</label>
+<input
+    type="text"
+    id="area"
+    placeholder="Nombre del área"
+    autocomplete="off"
+    required
+>
+
+                <div class="form-group">
+
+                    <label>¿Qué necesitas?</label>
+
+                    <div id="recursos-lista" class="recursos-lista">
+                        <!-- Los recursos se cargarán desde Supabase -->
+                    </div>
+
+                </div>
+
+                <div class="botones-modal">
+
+                    <button
+                        type="button"
+                        id="eliminar-reserva"
+                        class="boton-eliminar"
+                        hidden>
+                        Eliminar reservación
+                    </button>
+
+                    <div class="botones-derecha">
+
+                        <button
+                            type="button"
+                            id="cancelar-reserva"
+                            class="boton-secundario">
+                            Cancelar
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="boton-principal">
+                            Guardar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- VENTANA DE CONFIRMACIÓN -->
+
+<div id="modal-confirmacion" class="modal">
+
+    <div class="modal-contenido modal-confirmacion">
+
+        <div class="encabezado-modal">
+            <h2 id="titulo-confirmacion">Confirmar acción</h2>
+        </div>
+
+        <p id="mensaje-confirmacion"></p>
+
+        <div class="botones-modal">
+            <div class="botones-derecha">
+
+                <button
+                    type="button"
+                    id="cancelar-confirmacion"
+                    class="boton-secundario">
+                    Cancelar
+                </button>
+
+                <button
+                    type="button"
+                    id="aceptar-confirmacion"
+                    class="boton-principal">
+                    Aceptar
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+    <!-- CONEXIÓN CON SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
