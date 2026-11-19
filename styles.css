@@ -790,113 +790,234 @@ button {
     }
 }
 
+
+/* =====================================================
+   DISEÑO EXCLUSIVO PARA CELULARES
+===================================================== */
+
 @media (max-width: 650px) {
 
+    /* ENCABEZADO */
+
     .encabezado {
-        padding: 15px;
-        gap: 13px;
-        min-height: 105px;
+        min-height: 100px;
+        padding: 10px 12px;
+        gap: 12px;
     }
 
     .contenedor-logo {
-        width: 72px;
-        height: 72px;
+        width: 75px;
+        height: 75px;
+        padding: 4px;
+        flex-shrink: 0;
+    }
+
+    .logo {
+        object-fit: contain;
     }
 
     .informacion-encabezado h1 {
-        font-size: 17px;
+        font-size: 15px;
+        line-height: 1.3;
+        margin-bottom: 5px;
     }
 
     .informacion-encabezado p {
-        font-size: 12px;
+        font-size: 11px;
     }
+
+
+    /* CONTENEDOR PRINCIPAL */
 
     .contenedor-principal {
         width: 96%;
-        margin: 18px auto;
+        margin: 13px auto;
     }
 
-    .resumen {
-        grid-template-columns: 1fr;
-    }
 
-    .tarjeta-resumen {
-        padding: 13px 16px;
-    }
+    /* NAVEGACIÓN */
 
     .navegacion-semana {
+        grid-template-columns: 1fr;
         grid-template-areas:
-            "centro centro"
-            "hoy hoy"
-            "nueva nueva";
-    }
-
-    .informacion-semana {
-        min-width: 140px;
+            "centro"
+            "hoy"
+            "nueva";
+        gap: 9px;
+        margin-bottom: 13px;
     }
 
     .controles-mes {
         grid-area: centro;
+        gap: 10px;
+    }
+
+    .informacion-semana {
+        min-width: 0;
+    }
+
+    .informacion-semana h2 {
+        font-size: 18px;
+        margin-bottom: 3px;
+    }
+
+    .informacion-semana p {
+        font-size: 12px;
+    }
+
+    .boton-flecha {
+        width: 35px;
+        height: 35px;
+        font-size: 19px;
     }
 
     #btnHoy {
         grid-area: hoy;
         width: auto;
-        height: auto;
-        padding: 10px 15px;
+        padding: 8px 13px;
+        font-size: 12px;
         justify-self: start;
-        align-self: center;
     }
+
+
+    /* BOTONES PRINCIPALES */
 
     .acciones-principales {
         grid-area: nueva;
-        justify-content: stretch;
+        display: flex;
         width: 100%;
+        gap: 7px;
+        justify-content: stretch;
     }
 
     .acciones-principales button {
         flex: 1;
         min-width: 0;
-        padding: 10px 8px;
-        font-size: 13px;
+        padding: 9px 5px;
+        font-size: 12px;
     }
+
+
+    /* TARJETAS DE RESUMEN */
+
+    .resumen {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        margin-bottom: 13px;
+    }
+
+    .tarjeta-resumen {
+        padding: 11px 13px;
+        gap: 12px;
+    }
+
+    .icono-resumen {
+        width: 43px;
+        height: 43px;
+        min-width: 43px;
+        font-size: 21px;
+    }
+
+    .tarjeta-resumen p {
+        font-size: 12px;
+        margin-bottom: 3px;
+    }
+
+    .tarjeta-resumen strong {
+        font-size: 23px;
+    }
+
+
+    /* LEYENDA */
 
     .leyenda {
         justify-content: flex-start;
+        font-size: 12px;
+        gap: 15px;
+        margin: 12px 4px;
     }
 
+    .indicador {
+        width: 10px;
+        height: 10px;
+    }
+
+
+    /* CALENDARIO */
+
     .contenedor-calendario {
-        padding: 8px;
+        padding: 7px;
     }
 
     .calendario {
-        min-width: 700px;
+        min-width: 560px;
+        gap: 4px;
     }
 
-    .administracion-contenido {
-        grid-template-columns: 1fr;
+    .dia-encabezado {
+        padding: 9px 3px;
+        font-size: 10px;
     }
 
-    .modal-administracion {
-        width: 94%;
-        padding: 18px;
+    .dia-calendario,
+    .dia-vacio {
+        min-height: 95px;
     }
 
-    .titulo-seccion-admin {
-        align-items: flex-start;
+    .dia-calendario {
+        padding: 5px;
     }
 
-    .elemento-administracion {
-        flex-wrap: wrap;
+    .numero-dia {
+        font-size: 12px;
+        margin-bottom: 6px;
     }
 
-    .acciones-elemento-admin {
-        width: 100%;
-        justify-content: flex-end;
+    .disponible,
+    .ocupado {
+        padding: 6px 3px;
+        font-size: 9px;
     }
 
-    .recursos-lista {
-        grid-template-columns: 1fr;
+    .dia-calendario .ocupado {
+        margin-bottom: 3px;
+        line-height: 1.3;
+    }
+
+    .dia-calendario .ocupado strong {
+        font-size: 9px;
+    }
+
+
+    /* MODALES */
+
+    .modal {
+        padding: 10px;
+    }
+
+    .modal-contenido {
+        padding: 14px;
+        border-radius: 10px;
+    }
+
+    .encabezado-modal {
+        margin-bottom: 14px;
+    }
+
+    .encabezado-modal h2 {
+        font-size: 17px;
+    }
+
+    .modal-contenido label {
+        font-size: 12px;
+        margin: 10px 0 5px;
+    }
+
+    .modal-contenido input:not([type="checkbox"]),
+    .modal-contenido select {
+        min-height: 36px;
+        padding: 7px;
+        font-size: 12px;
     }
 
     .fila-horarios {
@@ -904,13 +1025,122 @@ button {
         gap: 9px;
     }
 
-    .modal-contenido {
-        padding: 18px;
-    }
-
     .botones-modal {
         flex-wrap: wrap;
+        margin-top: 15px;
+        gap: 8px;
     }
+
+    .boton-principal,
+    .boton-secundario,
+    .boton-eliminar {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+
+    /* ADMINISTRACIÓN */
+
+    .administracion-contenido {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .modal-administracion {
+        width: 96%;
+        padding: 13px;
+    }
+
+    .seccion-administracion {
+        padding: 11px;
+    }
+
+    .titulo-seccion-admin {
+        align-items: flex-start;
+    }
+
+    .titulo-seccion-admin h3 {
+        font-size: 14px;
+    }
+
+    .elemento-administracion {
+        flex-wrap: wrap;
+        padding: 8px;
+        gap: 7px;
+    }
+
+    .nombre-elemento-admin {
+        font-size: 12px;
+    }
+
+    .acciones-elemento-admin {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .acciones-elemento-admin button {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+
+
+    /* RECURSOS */
+
+    .recursos-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .recurso-item {
+        min-height: 43px;
+        padding: 7px 9px;
+        gap: 7px;
+    }
+
+    .recurso-item .cantidad-recurso label {
+        font-size: 11px;
+    }
+
+    .recurso-item .cantidad-recurso input.recurso-cantidad {
+        width: 50px !important;
+        min-width: 50px;
+        height: 29px;
+        min-height: 29px !important;
+    }
+
+}
+
+
+/* =====================================================
+   AJUSTES PARA CELULARES PEQUEÑOS
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .contenedor-logo {
+        width: 65px;
+        height: 65px;
+    }
+
+    .informacion-encabezado h1 {
+        font-size: 13px;
+    }
+
+    .informacion-encabezado p {
+        font-size: 10px;
+    }
+
+    .tarjeta-resumen {
+        padding: 9px;
+    }
+
+    .acciones-principales button {
+        font-size: 10px;
+    }
+
+    .calendario {
+        min-width: 525px;
+    }
+
 }
 
 
