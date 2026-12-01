@@ -130,7 +130,7 @@
 
                 <input
                     type="password"
-                    id="contrasena"
+                    id="access-password"
                     placeholder="Contraseña"
                     autocomplete="current-password"
                     required
@@ -146,7 +146,44 @@
             </form>
         </div>
     </div>
+<!-- VENTANA DE ACCESO A ADMINISTRACIÓN -->
 
+<div id="modal-admin-access" class="modal">
+    <div class="modal-contenido acceso">
+
+        <div class="icono-candado">🔒</div>
+
+        <h2>Acceso de administración</h2>
+
+        
+
+        <form id="admin-access-form">
+
+            <input
+                type="password"
+                id="admin-password"
+                placeholder="Contraseña de administración"
+                autocomplete="off"
+                required
+            >
+
+            <button
+                type="submit"
+                class="boton-principal boton-acceso">
+                Entrar
+            </button>
+
+            <button
+                type="button"
+                id="cancel-admin-access"
+                class="boton-secundario"
+                style="width:100%; margin-top:10px;">
+                Cancelar
+            </button>
+
+        </form>
+    </div>
+</div>
 
     <!-- VENTANA DE ADMINISTRACIÓN -->
 

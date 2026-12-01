@@ -15,8 +15,9 @@ const clienteSupabase = window.supabase.createClient(
 // 2. CONFIGURACIÓN GENERAL
 // =====================================================
 
-const CONTRASEÑA = "418135";
+const ACCESS_PASSWORD = "418135";
 
+const ADMIN_PASSWORD = "418105"
 let reservaciones = [];
 let fechaActual = new Date();
 let reservaActual = null;
@@ -58,29 +59,18 @@ const RECURSOS_INICIALES = [
 ];
 
 
-// =====================================================
-// 3. ELEMENTOS DEL HTML
-// =====================================================
-
-// Calendario
-
-const calendario = document.getElementById("calendario");
-const textoSemana = document.getElementById("textoSemana");
-const textoFecha = document.getElementById("textoFecha");
-
-// Resumen
-
-const totalEspacios = document.getElementById("totalEspacios");
-const espaciosDisponibles = document.getElementById("espaciosDisponibles");
-const espaciosReservados = document.getElementById("espaciosReservados");
-
-// Modal de acceso
+// Access modal
 
 const modalSeguridad = document.getElementById("modal-seguridad");
 const formularioAcceso = document.getElementById("formulario-acceso");
-const contrasena = document.getElementById("contrasena");
+const accessPasswordInput = document.getElementById("access-password");
 
-// Modal de reservaciones
+// Admin access modal
+
+const adminAccessModal = document.getElementById("modal-admin-access");
+const adminAccessForm = document.getElementById("admin-access-form");
+const adminPasswordInput = document.getElementById("admin-password");
+// Reservation modal
 
 const modalReserva = document.getElementById("modal-reserva");
 const formularioReserva = document.getElementById("formulario-reserva");
@@ -96,7 +86,7 @@ const listaRecursos = document.getElementById("recursos-lista");
 const botonEliminar = document.getElementById("eliminar-reserva");
 const tituloModal = document.getElementById("titulo-modal");
 
-// Administración
+// Administration
 
 const modalAdministracion = document.getElementById("modal-administracion");
 const modalElemento = document.getElementById("modal-elemento");
@@ -107,11 +97,19 @@ const tituloElemento = document.getElementById("titulo-elemento");
 
 const listaEspacios = document.getElementById("lista-espacios");
 const listaRecursosAdmin = document.getElementById("lista-recursos");
+
+// Confirmation modal
+
 const modalConfirmacion = document.getElementById("modal-confirmacion");
 const tituloConfirmacion = document.getElementById("titulo-confirmacion");
 const mensajeConfirmacion = document.getElementById("mensaje-confirmacion");
+
 const botonCancelarConfirmacion = document.getElementById("cancelar-confirmacion");
 const botonAceptarConfirmacion = document.getElementById("aceptar-confirmacion");
+
+
+
+
 
 // =====================================================
 // 4. FUNCIONES GENERALES
@@ -571,29 +569,51 @@ async function cargarReservacionesSupabase() {
 // =====================================================
 
 function verificarAcceso(evento) {
-
     evento.preventDefault();
 
-    if (contrasena.value === CONTRASEÑA) {
-
+    if (accessPasswordInput.value === ACCESS_PASSWORD) {
         sesionAutorizada = true;
-
         modalSeguridad.style.display = "none";
-
-        contrasena.value = "";
+        accessPasswordInput.value = "";
 
         mostrarNotificacion("Acceso autorizado.");
 
     } else {
+        mostrarNotificacion("Contraseña incorrecta.", "error");
 
-        mostrarNotificacion("La contraseña es incorrecta.", "error");
-
-        contrasena.value = "";
-        contrasena.focus();
+        accessPasswordInput.value = "";
+        accessPasswordInput.focus();
     }
 }
 
 
+function verificarAccesoAdmin(evento) {
+    evento.preventDefault();
+
+    console.log("Se ejecutó el acceso de administración.");
+
+    const password = adminPasswordInput.value.trim();
+
+    if (password === ADMIN_PASSWORD) {
+
+        adminAccessModal.style.display = "none";
+        modalAdministracion.style.display = "flex";
+
+        adminPasswordInput.value = "";
+
+        mostrarNotificacion("Acceso a administración autorizado.");
+
+    } else {
+
+        mostrarNotificacion(
+            "La contraseña de administración es incorrecta.",
+            "error"
+        );
+
+        adminPasswordInput.value = "";
+        adminPasswordInput.focus();
+    }
+}
 // =====================================================
 // 10. ABRIR Y CERRAR EL MODAL DE RESERVACIÓN
 // =====================================================
@@ -1066,18 +1086,12 @@ function actualizarResumen() {
 // =====================================================
 
 function abrirAdministracion() {
-
-    cargarListaAdministracion();
-
-    modalAdministracion.style.display = "flex";
+    adminPasswordInput.value = "";
+    adminAccessModal.style.display = "flex";
 }
-
-
 function cerrarAdministracion() {
-
     modalAdministracion.style.display = "none";
 }
-
 
 // =====================================================
 // 18. MOSTRAR ESPACIOS Y RECURSOS EN ADMINISTRACIÓN
@@ -1479,9 +1493,7 @@ formularioReserva.addEventListener("submit", guardarReserva);
 
 formularioElemento.addEventListener("submit", guardarElemento);
 
-
 selectEspacio.addEventListener("change", actualizarLeyendaEspacio);
-
 
 document.getElementById("cerrar-modal")
     .addEventListener("click", cerrarModalReserva);
@@ -1504,7 +1516,6 @@ botonCancelarConfirmacion.addEventListener("click", cerrarConfirmacion);
 
 botonAceptarConfirmacion.addEventListener("click", ejecutarConfirmacion);
 
-
 document.getElementById("btnAdministrar")
     .addEventListener("click", abrirAdministracion);
 
@@ -1514,41 +1525,35 @@ document.getElementById("agregar-espacio")
 document.getElementById("agregar-recurso")
     .addEventListener("click", () => abrirNuevoElemento("recursos"));
 
-
 document.getElementById("btnHoy")
     .addEventListener("click", () => {
-
         fechaActual = new Date();
-
         mostrarSemana();
     });
-
 
 document.getElementById("btnSemanaAnterior")
     .addEventListener("click", () => {
-
         fechaActual.setMonth(fechaActual.getMonth() - 1);
-
         mostrarSemana();
     });
-
 
 document.getElementById("btnSemanaSiguiente")
     .addEventListener("click", () => {
-
         fechaActual.setMonth(fechaActual.getMonth() + 1);
-
         mostrarSemana();
     });
-
 
 document.getElementById("nueva-reserva")
     .addEventListener("click", abrirNuevaReservacion);
 
-    botonCancelarConfirmacion.addEventListener("click", cerrarConfirmacion);
+// Admin access
+adminAccessForm.addEventListener("submit", verificarAccesoAdmin);
 
-botonAceptarConfirmacion.addEventListener("click", ejecutarConfirmacion);
-
+document.getElementById("cancel-admin-access")
+    .addEventListener("click", () => {
+        adminAccessModal.style.display = "none";
+        adminPasswordInput.value = "";
+    });
 
 // =====================================================
 // 27. INICIAR LA APLICACIÓN
